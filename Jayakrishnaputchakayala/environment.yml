@@ -1,0 +1,70 @@
+name: fraud-detection
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Python version
+  - python=3.12
+
+  # Core data processing
+  - numpy>=1.17
+  - pandas>=2.2.2
+  - pyarrow>=18.1.0
+
+  # Apache Spark (PySpark)
+  - pyspark>=4.0.2
+
+  # HuggingFace ecosystem for dataset ingestion
+  - pip
+
+  - pip:
+      # HuggingFace Hub & Datasets
+      - huggingface_hub>=1.5.0
+      - datasets>=4.0.0
+      - hf-xet>=1.2.0
+
+      # HTTP / networking
+      - httpx>=0.23.0
+      - requests>=2.32.2
+      - aiohttp>=3.13.0
+
+      # Serialization & compression
+      - dill>=0.3.0
+      - xxhash>=3.6.0
+      - multiprocess>=0.70.16
+
+      # Filesystem
+      - fsspec[http]>=2023.5.0
+      - filelock>=3.10.0
+
+      # CLI & utilities
+      - typer>=0.24.0
+      - tqdm>=4.42.1
+      - pyyaml>=5.1
+      - packaging>=20.9
+      - typing-extensions>=4.1.0
+
+      # Visualisation
+      - matplotlib>=3.8.0
+
+      # Scientific computing
+      - scipy>=1.12.0
+
+      # Jupyter / notebook support
+      - notebook>=7.0.0
+      - ipywidgets>=7.7.0
+      - ipykernel>=6.29.0
+
+      # Google Colab helpers (optional — only needed inside Colab)
+      # google-colab
+
+# Spark requires Java 11+ on the host system.
+# Install via your OS package manager or sdkman before activating this env:
+#   macOS  : brew install openjdk@17
+#   Ubuntu : sudo apt-get install openjdk-17-jdk
+#   Windows: https://adoptium.net
+#
+# Set JAVA_HOME if not automatically detected:
+#   export JAVA_HOME=$(/usr/libexec/java_home)   # macOS
+#   export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64  # Ubuntu
